@@ -1,14 +1,17 @@
-document.addEventListener("mousemove", function (event) {
-  const x = event.clientX; // X-coordinate relative to the viewport
-  const y = event.clientY; // Y-coordinate relative to the viewport
+const hoverElement = document.querySelector(".internal-hover");
+const video = hoverElement.querySelector("video");
 
-  // If you need coordinates relative to the entire document (including scroll)
-  // const pageX = event.pageX;
-  // const pageY = event.pageY;
-
-  console.log(`Mouse position: X=${x}, Y=${y}`);
+hoverElement.addEventListener("mousemove", (e) => {
+  video.style.left =
+    Math.min(e.pageX + 10, window.innerWidth - video.offsetWidth) + "px";
+  video.style.top = e.pageY + 10 + "px";
 });
 
-const content = document.querySelector("#content");
-const internalLinks = content.querySelectorAll("a.internal");
-console.log(internalLinks);
+hoverElement.addEventListener("mouseenter", () => {
+  video.style.display = "block";
+  video.style.position = "absolute";
+});
+
+hoverElement.addEventListener("mouseleave", () => {
+  video.style.display = "none";
+});
