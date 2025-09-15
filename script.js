@@ -1,17 +1,20 @@
-const hoverElement = document.querySelector(".internal-hover");
-const video = hoverElement.querySelector("video");
+const hoverElements = document.querySelectorAll(".internal-hover");
 
-hoverElement.addEventListener("mousemove", (e) => {
-  video.style.left =
-    Math.min(e.pageX + 10, window.innerWidth - video.offsetWidth) + "px";
-  video.style.top = e.pageY + 10 + "px";
-});
+hoverElements.forEach((element) => {
+  const video = element.querySelector("video");
 
-hoverElement.addEventListener("mouseenter", () => {
-  video.style.display = "block";
-  video.style.position = "absolute";
-});
+  element.addEventListener("mousemove", (e) => {
+    video.style.left =
+      Math.min(e.pageX + 10, window.innerWidth - video.offsetWidth - 16) + "px";
+    video.style.top = e.pageY + 10 + "px";
+  });
 
-hoverElement.addEventListener("mouseleave", () => {
-  video.style.display = "none";
+  element.addEventListener("mouseenter", () => {
+    video.style.display = "block";
+    video.style.position = "absolute";
+  });
+
+  element.addEventListener("mouseleave", () => {
+    video.style.display = "none";
+  });
 });
