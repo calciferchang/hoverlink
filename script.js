@@ -6,7 +6,9 @@ hoverElements.forEach((element) => {
   element.addEventListener("mousemove", (e) => {
     video.style.left =
       Math.min(e.pageX + 10, window.innerWidth - video.offsetWidth - 16) + "px";
-    video.style.top = e.pageY + 10 + "px";
+    video.style.top =
+      Math.min(e.pageY + 10, window.innerHeight - video.offsetHeight - 16) +
+      "px";
   });
 
   element.addEventListener("mouseenter", () => {
